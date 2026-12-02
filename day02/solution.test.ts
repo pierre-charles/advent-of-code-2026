@@ -15,6 +15,15 @@ for (const [program, distance] of examples) {
   });
 }
 
-test("part 2 example", { todo: true }, () => {
-  assert.equal(part2(""), 0);
-});
+const part2Examples: [program: string, distance: number][] = [
+  ["rybryb", 32],
+  ["vrvbvg", 33],
+  ["groovyyoyo", 55],
+  ["roygbvroygbvroygbv", 103],
+];
+
+for (const [program, distance] of part2Examples) {
+  test(`part 2: ${program} travels ${distance}`, () => {
+    assert.equal(part2(program), distance);
+  });
+}
