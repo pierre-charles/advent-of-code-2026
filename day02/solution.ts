@@ -25,8 +25,6 @@ export function part1(input: string): number {
     currentPosition = letter as Letter;
   });
 
-  console.log(cleanedInput);
-
   return totalMoves;
 }
 
