@@ -15,6 +15,32 @@ function oneMove(from: Letter, to: Letter): number {
   return distance;
 }
 
+function getNextLetter(
+  current: Letter,
+  remaining: ReadonlyMap<Letter, number>,
+): Letter {
+  let bestLetter: Letter | undefined;
+  let bestDistance = 0;
+
+  for (const [candidate, count] of remaining) {
+    if (count === 0) {
+      continue;
+    }
+
+    const distance = oneMove(current, candidate);
+    if (distance > bestDistance) {
+      bestDistance = distance;
+      bestLetter = candidate;
+    }
+  }
+
+  if (!bestLetter) {
+    throw new Error("No letters left");
+  }
+
+  return bestLetter;
+}
+
 export function part1(input: string): number {
   const cleanedInput = input.trim();
   let currentPosition: Letter = "r";
@@ -29,7 +55,24 @@ export function part1(input: string): number {
 }
 
 export function part2(input: string): number {
-  return 0;
+  const cleanedInput = input.trim().split("") as Letter[];
+
+  const remaining = new Map<Letter, number>();
+  for (const letter of cleanedInput) {
+    remaining.set(letter, (remaining.get(letter) ?? 0) + 1);
+  }
+
+  let currentPosition: Letter = "r";
+  let totalMoves = 0;
+
+  for (let move = 0; move < cleanedInput.length; move++) {
+    const next = getNextLetter(currentPosition, remaining);
+    totalMoves += oneMove(currentPosition, next);
+    remaining.set(next, (remaining.get(next) ?? 0) - 1);
+    currentPosition = next;
+  }
+
+  return totalMoves;
 }
 
 if (import.meta.main) {

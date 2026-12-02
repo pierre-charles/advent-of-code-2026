@@ -5,7 +5,7 @@ My solutions to [Advent of Code 2026](https://adventofcode.com/2026) in TypeScri
 | Day | Puzzle | Stars |
 | --- | --- | --- |
 | 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ |
-| 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐ |
+| 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐ |
 
 ## Setup
 
